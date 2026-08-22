@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <!-- FontAwesome for neon-style icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body>
     <!-- Retro animated grid background -->
     <div class="bg-grid"></div>
@@ -45,7 +47,8 @@
                 <div class="game-card snake-card" id="cardSnake">
                     <div class="card-icon"><i class="fa-solid fa-staff-snake"></i></div>
                     <h2>NEON SNAKE</h2>
-                    <p>Maneuver your cyber-serpent to consume code cores, grow longer, and dodge your own trailing code thread. Custom game modes included.</p>
+                    <p>Maneuver your cyber-serpent to consume code cores, grow longer, and dodge your own trailing code
+                        thread. Custom game modes included.</p>
                     <div class="card-stats">
                         <div class="stat-item">
                             <span>High Score</span>
@@ -63,7 +66,8 @@
                 <div class="game-card tetris-card" id="cardTetris">
                     <div class="card-icon"><i class="fa-solid fa-cubes"></i></div>
                     <h2>MATRIX TETRIS</h2>
-                    <p>Rotate, shift, and drop falling neon tetrominoes to construct and clear horizontal lines. Features hold queues and glowing line blast particles.</p>
+                    <p>Rotate, shift, and drop falling neon tetrominoes to construct and clear horizontal lines.
+                        Features hold queues and glowing line blast particles.</p>
                     <div class="card-stats">
                         <div class="stat-item">
                             <span>High Score</span>
@@ -72,6 +76,44 @@
                         <div class="stat-item">
                             <span>Lines Clear</span>
                             <strong id="cardTetrisBestLines">0</strong>
+                        </div>
+                    </div>
+                    <button class="play-btn">PLAY NOW</button>
+                </div>
+
+                <!-- Cyber Dino Card -->
+                <div class="game-card dino-card" id="cardDino">
+                    <div class="card-icon"><i class="fa-solid fa-dragon"></i></div>
+                    <h2>CYBER DINO RUNNER</h2>
+                    <p>Sprint across a synthwave landscape, leap over cyber cacti, duck under rogue drones, and push
+                        speed boundaries in this endless runner.</p>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <span>High Score</span>
+                            <strong id="cardDinoHighScore">0</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Top Speed</span>
+                            <strong id="cardDinoBestSpeed">1.0x</strong>
+                        </div>
+                    </div>
+                    <button class="play-btn">PLAY NOW</button>
+                </div>
+
+                <!-- Hot Air Balloon Card -->
+                <div class="game-card balloon-card" id="cardBalloon">
+                    <div class="card-icon"><i class="fa-solid fa-parachute-box"></i></div>
+                    <h2>NEON BALLOON RIDE</h2>
+                    <p>Soar high above the neon city grid, ignite burner thrusters, manage thermal fuel, dodge lightning
+                        storms, and collect cyber energy orbs.</p>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <span>High Score</span>
+                            <strong id="cardBalloonHighScore">0</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Max Altitude</span>
+                            <strong id="cardBalloonBestAlt">0m</strong>
                         </div>
                     </div>
                     <button class="play-btn">PLAY NOW</button>
@@ -110,7 +152,7 @@
                 <!-- Canvas Area -->
                 <div class="canvas-wrapper">
                     <canvas id="snakeCanvas" width="400" height="400"></canvas>
-                    
+
                     <!-- Overlay Screen for Pause/Game Over -->
                     <div class="canvas-overlay" id="snakeOverlay">
                         <h3 id="snakeOverlayTitle">PAUSED</h3>
@@ -156,22 +198,28 @@
                     <div class="panel-card">
                         <div class="panel-title">SNAKE COLOR <i class="fa-solid fa-palette"></i></div>
                         <div class="color-picker-grid" id="snakeColorPicker">
-                            <button class="color-swatch active" data-color="green" style="--swatch-color: #39ff14;" title="Neon Green">
+                            <button class="color-swatch active" data-color="green" style="--swatch-color: #39ff14;"
+                                title="Neon Green">
                                 <span class="swatch-dot"></span>
                             </button>
-                            <button class="color-swatch" data-color="cyan" style="--swatch-color: #00f0ff;" title="Cyber Cyan">
+                            <button class="color-swatch" data-color="cyan" style="--swatch-color: #00f0ff;"
+                                title="Cyber Cyan">
                                 <span class="swatch-dot"></span>
                             </button>
-                            <button class="color-swatch" data-color="pink" style="--swatch-color: #ff007f;" title="Laser Pink">
+                            <button class="color-swatch" data-color="pink" style="--swatch-color: #ff007f;"
+                                title="Laser Pink">
                                 <span class="swatch-dot"></span>
                             </button>
-                            <button class="color-swatch" data-color="purple" style="--swatch-color: #9d00ff;" title="Neon Purple">
+                            <button class="color-swatch" data-color="purple" style="--swatch-color: #9d00ff;"
+                                title="Neon Purple">
                                 <span class="swatch-dot"></span>
                             </button>
-                            <button class="color-swatch" data-color="yellow" style="--swatch-color: #ffd700;" title="Solar Yellow">
+                            <button class="color-swatch" data-color="yellow" style="--swatch-color: #ffd700;"
+                                title="Solar Yellow">
                                 <span class="swatch-dot"></span>
                             </button>
-                            <button class="color-swatch" data-color="orange" style="--swatch-color: #ff5e00;" title="Plasma Orange">
+                            <button class="color-swatch" data-color="orange" style="--swatch-color: #ff5e00;"
+                                title="Plasma Orange">
                                 <span class="swatch-dot"></span>
                             </button>
                         </div>
@@ -243,7 +291,7 @@
                 <div class="canvas-wrapper">
                     <!-- Standard Tetris Grid is 10x20. With 30px blocks, 300 width, 600 height -->
                     <canvas id="tetrisCanvas" width="300" height="600"></canvas>
-                    
+
                     <!-- Overlay Screen for Pause/Game Over -->
                     <div class="canvas-overlay" id="tetrisOverlay">
                         <h3 id="tetrisOverlayTitle">PAUSED</h3>
@@ -351,24 +399,284 @@
             <!-- Virtual controller pads for touch/mouse -->
             <div class="virtual-gamepad">
                 <div class="d-pad">
-                    <button class="pad-btn up" id="tetrisPadRotate" title="Rotate Piece"><i class="fa-solid fa-rotate"></i></button>
-                    <button class="pad-btn left" id="tetrisPadLeft" title="Move Left"><i class="fa-solid fa-arrow-left"></i></button>
+                    <button class="pad-btn up" id="tetrisPadRotate" title="Rotate Piece"><i
+                            class="fa-solid fa-rotate"></i></button>
+                    <button class="pad-btn left" id="tetrisPadLeft" title="Move Left"><i
+                            class="fa-solid fa-arrow-left"></i></button>
                     <button class="pad-btn center" id="tetrisPadHold" title="Hold Piece">HOLD</button>
-                    <button class="pad-btn right" id="tetrisPadRight" title="Move Right"><i class="fa-solid fa-arrow-right"></i></button>
-                    <button class="pad-btn down" id="tetrisPadSoft" title="Soft Drop"><i class="fa-solid fa-arrow-down"></i></button>
+                    <button class="pad-btn right" id="tetrisPadRight" title="Move Right"><i
+                            class="fa-solid fa-arrow-right"></i></button>
+                    <button class="pad-btn down" id="tetrisPadSoft" title="Soft Drop"><i
+                            class="fa-solid fa-arrow-down"></i></button>
                 </div>
                 <div class="tetris-action-pad">
-                    <button class="action-pad-btn" id="tetrisPadHard"><i class="fa-solid fa-angles-down"></i> HARD DROP</button>
+                    <button class="action-pad-btn" id="tetrisPadHard"><i class="fa-solid fa-angles-down"></i> HARD
+                        DROP</button>
                 </div>
             </div>
         </section>
 
-        <!-- SCREEN 4: High Scores Leaderboard View -->
+        <!-- SCREEN 4: Cyber Dino Runner Game View -->
+        <section id="screenDino" class="screen dino-theme">
+            <div class="game-container dino-layout">
+                <!-- Canvas Area -->
+                <div class="canvas-wrapper dino-canvas-wrapper">
+                    <canvas id="dinoCanvas" width="800" height="400"></canvas>
+
+                    <!-- Overlay Screen for Pause/Game Over -->
+                    <div class="canvas-overlay active" id="dinoOverlay">
+                        <h3 id="dinoOverlayTitle">CYBER T-REX RUNNER</h3>
+                        <p id="dinoOverlayScore">Press Space or Click to Jump!</p>
+                        <button class="overlay-btn" id="dinoOverlayBtn">START GAME</button>
+                    </div>
+                </div>
+
+                <!-- Sidebar Information Panel -->
+                <div class="sidebar-panel">
+                    <div class="panel-card">
+                        <h2 class="panel-title">CYBER DINO <i class="fa-solid fa-dragon"></i></h2>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span>Score</span>
+                                <strong id="dinoScore">0</strong>
+                            </div>
+                            <div class="stat-box">
+                                <span>High Score</span>
+                                <strong id="dinoHighScore">0</strong>
+                            </div>
+                            <div class="stat-box">
+                                <span>Distance</span>
+                                <strong id="dinoDistance">0m</strong>
+                            </div>
+                            <div class="stat-box">
+                                <span>Speed</span>
+                                <strong id="dinoSpeed">1.0x</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Mode Select Card -->
+                    <div class="panel-card">
+                        <div class="panel-title">GAME MODE</div>
+                        <div class="mode-toggles">
+                            <button class="mode-btn active" id="dinoModeClassic">CLASSIC</button>
+                            <button class="mode-btn" id="dinoModeHyper">HYPER DRIVE</button>
+                        </div>
+                    </div>
+
+                    <!-- Dino Color Select Card -->
+                    <div class="panel-card">
+                        <div class="panel-title">DINO SKIN <i class="fa-solid fa-palette"></i></div>
+                        <div class="color-picker-grid" id="dinoColorPicker">
+                            <button class="color-swatch active" data-color="orange" style="--swatch-color: #ff5e00;"
+                                title="Plasma Orange">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="green" style="--swatch-color: #39ff14;"
+                                title="Neon Green">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="cyan" style="--swatch-color: #00f0ff;"
+                                title="Cyber Cyan">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="pink" style="--swatch-color: #ff007f;"
+                                title="Laser Pink">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="purple" style="--swatch-color: #9d00ff;"
+                                title="Neon Purple">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="yellow" style="--swatch-color: #ffd700;"
+                                title="Solar Yellow">
+                                <span class="swatch-dot"></span>
+                            </button>
+                        </div>
+                        <div class="color-label-display" id="dinoColorLabel">PLASMA ORANGE</div>
+                    </div>
+
+                    <!-- Controls & Game actions -->
+                    <div class="panel-card">
+                        <div class="panel-title">ACTIONS</div>
+                        <div class="action-buttons">
+                            <button class="game-btn primary-btn" id="dinoPlayPauseBtn">
+                                <i class="fa-solid fa-play"></i> <span id="dinoPlayText">START</span>
+                            </button>
+                            <button class="game-btn" id="dinoResetBtn">
+                                <i class="fa-solid fa-rotate-left"></i> RESET
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controls cheat sheet -->
+                    <div class="panel-card">
+                        <div class="panel-title">KEYBOARD CHEAT SHEET</div>
+                        <div class="controls-list">
+                            <div class="control-item">
+                                <span>Jump</span>
+                                <span class="key-badge">Space</span>
+                                <span class="key-badge"><i class="fa-solid fa-arrow-up"></i></span>
+                                <span class="key-badge">W</span>
+                            </div>
+                            <div class="control-item">
+                                <span>Duck / Slide</span>
+                                <span class="key-badge"><i class="fa-solid fa-arrow-down"></i></span>
+                                <span class="key-badge">S</span>
+                            </div>
+                            <div class="control-item">
+                                <span>Pause Game</span>
+                                <span class="key-badge">P</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virtual gamepad for touch/mouse -->
+            <div class="virtual-gamepad dino-gamepad">
+                <button class="pad-btn dino-pad-action" id="dinoPadJump"><i class="fa-solid fa-arrow-up"></i>
+                    JUMP</button>
+                <button class="pad-btn dino-pad-action" id="dinoPadDuck"><i class="fa-solid fa-arrow-down"></i>
+                    DUCK</button>
+            </div>
+        </section>
+
+        <!-- SCREEN 5: Hot Air Balloon Game View -->
+        <section id="screenBalloon" class="screen balloon-theme">
+            <div class="game-container balloon-layout">
+                <!-- Canvas Area -->
+                <div class="canvas-wrapper balloon-canvas-wrapper">
+                    <canvas id="balloonCanvas" width="800" height="500"></canvas>
+
+                    <!-- Fuel Gauge Overlay Bar -->
+                    <div class="fuel-gauge-container">
+                        <div class="fuel-label"><i class="fa-solid fa-fire-flame-curved"></i> THERMAL FUEL</div>
+                        <div class="fuel-bar-track">
+                            <div class="fuel-bar-fill" id="balloonFuelFill" style="width: 100%;"></div>
+                        </div>
+                        <div class="fuel-percent" id="balloonFuelPercent">100%</div>
+                    </div>
+
+                    <!-- Overlay Screen for Pause/Game Over -->
+                    <div class="canvas-overlay active" id="balloonOverlay">
+                        <h3 id="balloonOverlayTitle">NEON BALLOON RIDE</h3>
+                        <p id="balloonOverlayScore">Hold Space or Click to Fire Burner!</p>
+                        <button class="overlay-btn" id="balloonOverlayBtn">START FLIGHT</button>
+                    </div>
+                </div>
+
+                <!-- Sidebar Information Panel -->
+                <div class="sidebar-panel">
+                    <div class="panel-card">
+                        <h2 class="panel-title">NEON BALLOON <i class="fa-solid fa-parachute-box"></i></h2>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span>Score</span>
+                                <strong id="balloonScore">0</strong>
+                            </div>
+                            <div class="stat-box">
+                                <span>High Score</span>
+                                <strong id="balloonHighScore">0</strong>
+                            </div>
+                            <div class="stat-box">
+                                <span>Altitude</span>
+                                <strong id="balloonAltitude">0m</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Mode Select Card -->
+                    <div class="panel-card">
+                        <div class="panel-title">FLIGHT MODE</div>
+                        <div class="mode-toggles">
+                            <button class="mode-btn active" id="balloonModeClassic">CLASSIC</button>
+                            <button class="mode-btn" id="balloonModeTurbo">TURBO RISE</button>
+                        </div>
+                    </div>
+
+                    <!-- Balloon Color Select Card -->
+                    <div class="panel-card">
+                        <div class="panel-title">BALLOON SKIN <i class="fa-solid fa-palette"></i></div>
+                        <div class="color-picker-grid" id="balloonColorPicker">
+                            <button class="color-swatch active" data-color="purple" style="--swatch-color: #9d00ff;"
+                                title="Electric Plasma">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="orange" style="--swatch-color: #ff5e00;"
+                                title="Solar Flare">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="pink" style="--swatch-color: #ff007f;"
+                                title="Laser Pink">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="green" style="--swatch-color: #39ff14;"
+                                title="Cyber Emerald">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="cyan" style="--swatch-color: #00f0ff;"
+                                title="Cyber Cyan">
+                                <span class="swatch-dot"></span>
+                            </button>
+                            <button class="color-swatch" data-color="yellow" style="--swatch-color: #ffd700;"
+                                title="Solar Gold">
+                                <span class="swatch-dot"></span>
+                            </button>
+                        </div>
+                        <div class="color-label-display" id="balloonColorLabel">ELECTRIC PLASMA</div>
+                    </div>
+
+                    <!-- Controls & Game actions -->
+                    <div class="panel-card">
+                        <div class="panel-title">ACTIONS</div>
+                        <div class="action-buttons">
+                            <button class="game-btn primary-btn" id="balloonPlayPauseBtn">
+                                <i class="fa-solid fa-play"></i> <span id="balloonPlayText">START</span>
+                            </button>
+                            <button class="game-btn" id="balloonResetBtn">
+                                <i class="fa-solid fa-rotate-left"></i> RESET
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controls cheat sheet -->
+                    <div class="panel-card">
+                        <div class="panel-title">KEYBOARD CHEAT SHEET</div>
+                        <div class="controls-list">
+                            <div class="control-item">
+                                <span>Fire Burner (Rise)</span>
+                                <span class="key-badge">Hold Space</span>
+                                <span class="key-badge"><i class="fa-solid fa-arrow-up"></i></span>
+                            </div>
+                            <div class="control-item">
+                                <span>Descend</span>
+                                <span class="key-badge">Release Key</span>
+                            </div>
+                            <div class="control-item">
+                                <span>Pause Flight</span>
+                                <span class="key-badge">P</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virtual gamepad for touch/mouse -->
+            <div class="virtual-gamepad balloon-gamepad">
+                <button class="pad-btn balloon-pad-action" id="balloonPadRise"><i
+                        class="fa-solid fa-fire-flame-curved"></i> HOLD TO RISE</button>
+            </div>
+        </section>
+
+        <!-- SCREEN 6: High Scores Leaderboard View -->
         <section id="screenLeaderboard" class="screen">
             <div class="leaderboard-container">
                 <div class="leaderboard-tabs">
                     <button class="tab-btn active" id="tabSnakeLeaderboard">NEON SNAKE</button>
                     <button class="tab-btn" id="tabTetrisLeaderboard">MATRIX TETRIS</button>
+                    <button class="tab-btn" id="tabDinoLeaderboard">CYBER DINO</button>
+                    <button class="tab-btn" id="tabBalloonLeaderboard">NEON BALLOON</button>
                 </div>
 
                 <table class="leaderboard-table" id="leaderboardTable">
@@ -386,7 +694,8 @@
                 </table>
 
                 <div style="display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem;">
-                    <button class="game-btn" id="clearLeaderboardBtn" style="border-color: var(--pink); color: var(--pink);">
+                    <button class="game-btn" id="clearLeaderboardBtn"
+                        style="border-color: var(--pink); color: var(--pink);">
                         <i class="fa-solid fa-trash-can"></i> CLEAR RECORDS
                     </button>
                     <button class="game-btn primary-btn" id="backToHomeBtn">
@@ -403,12 +712,17 @@
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 RetroPulse Arcade. Built with vanilla HTML, CSS, and JS.</p>
-        <p>Press <span class="key-badge" style="font-size: 0.7rem; border-bottom: 2px solid rgba(255,255,255,0.25);">Esc</span> at any time to return to dashboard.</p>
+        <p>Press <span class="key-badge"
+                style="font-size: 0.7rem; border-bottom: 2px solid rgba(255,255,255,0.25);">Esc</span> at any time to
+            return to dashboard.</p>
     </footer>
 
     <!-- Game scripts load -->
     <script src="main.js"></script>
     <script src="snake.js"></script>
     <script src="tetris.js"></script>
+    <script src="dino.js"></script>
+    <script src="balloon.js"></script>
 </body>
+
 </html>

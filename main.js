@@ -173,6 +173,16 @@ const ScoreSystem = {
                     { date: '2026-07-12', score: 2400, extra: '12 Lines' },
                     { date: '2026-07-09', score: 1200, extra: '6 Lines' },
                     { date: '2026-07-06', score: 500, extra: '3 Lines' }
+                ],
+                dino: [
+                    { date: '2026-07-14', score: 1850, extra: 'Speed 2.0x' },
+                    { date: '2026-07-11', score: 1100, extra: 'Speed 1.5x' },
+                    { date: '2026-07-07', score: 450, extra: 'Speed 1.2x' }
+                ],
+                balloon: [
+                    { date: '2026-07-15', score: 2150, extra: '1420m' },
+                    { date: '2026-07-12', score: 1200, extra: '850m' },
+                    { date: '2026-07-09', score: 600, extra: '420m' }
                 ]
             };
             localStorage.setItem('retropulse_scores', JSON.stringify(scores));
@@ -256,6 +266,10 @@ const Router = {
                 document.body.classList.add('snake-theme');
             } else if (screenId === 'screenTetris') {
                 document.body.classList.add('tetris-theme');
+            } else if (screenId === 'screenDino') {
+                document.body.classList.add('dino-theme');
+            } else if (screenId === 'screenBalloon') {
+                document.body.classList.add('balloon-theme');
             }
 
             this.currentScreen = screenId.replace('screen', '').toLowerCase();
@@ -292,12 +306,38 @@ function showNotification(message) {
 // Update dashboard display stats
 function updateDashboardStats() {
     // Snake
-    document.getElementById('cardSnakeHighScore').innerText = ScoreSystem.getHighScore('snake');
-    document.getElementById('cardSnakeBestLevel').innerText = ScoreSystem.getBestExtra('snake');
+    const snakeHs = document.getElementById('cardSnakeHighScore');
+    if (snakeHs) snakeHs.innerText = ScoreSystem.getHighScore('snake');
+    const snakeLvl = document.getElementById('cardSnakeBestLevel');
+    if (snakeLvl) snakeLvl.innerText = ScoreSystem.getBestExtra('snake');
     
     // Tetris
-    document.getElementById('cardTetrisHighScore').innerText = ScoreSystem.getHighScore('tetris');
-    document.getElementById('cardTetrisBestLines').innerText = ScoreSystem.getBestExtra('tetris') + ' Lines';
+    const tetrisHs = document.getElementById('cardTetrisHighScore');
+    if (tetrisHs) tetrisHs.innerText = ScoreSystem.getHighScore('tetris');
+    const tetrisLines = document.getElementById('cardTetrisBestLines');
+    if (tetrisLines) tetrisLines.innerText = ScoreSystem.getBestExtra('tetris') + ' Lines';
+
+    // Dino
+    const dinoHs = document.getElementById('cardDinoHighScore');
+    if (dinoHs) dinoHs.innerText = ScoreSystem.getHighScore('dino');
+
+    const dinoSpeed = document.getElementById('cardDinoBestSpeed');
+    if (dinoSpeed) {
+        const scores = ScoreSystem.getScores()['dino'] || [];
+        const topScore = scores.length > 0 ? scores[0] : null;
+        dinoSpeed.innerText = topScore ? topScore.extra.replace('Speed ', '') : '1.0x';
+    }
+
+    // Balloon
+    const balloonHs = document.getElementById('cardBalloonHighScore');
+    if (balloonHs) balloonHs.innerText = ScoreSystem.getHighScore('balloon');
+
+    const balloonAlt = document.getElementById('cardBalloonBestAlt');
+    if (balloonAlt) {
+        const scores = ScoreSystem.getScores()['balloon'] || [];
+        const topScore = scores.length > 0 ? scores[0] : null;
+        balloonAlt.innerText = topScore ? topScore.extra : '0m';
+    }
 }
 
 // Populates leaderboard table on request
@@ -308,7 +348,16 @@ function renderLeaderboard() {
     const tableBody = document.getElementById('leaderboardBody');
     const headerMetric = document.getElementById('leaderboardMetricHeader');
     
-    headerMetric.innerText = activeLeaderboardTab === 'snake' ? 'Level' : 'Lines';
+    if (activeLeaderboardTab === 'snake') {
+        headerMetric.innerText = 'Level';
+    } else if (activeLeaderboardTab === 'tetris') {
+        headerMetric.innerText = 'Lines';
+    } else if (activeLeaderboardTab === 'dino') {
+        headerMetric.innerText = 'Speed';
+    } else if (activeLeaderboardTab === 'balloon') {
+        headerMetric.innerText = 'Altitude';
+    }
+
     tableBody.innerHTML = '';
 
     if (scores.length === 0) {
@@ -371,19 +420,37 @@ document.addEventListener('DOMContentLoaded', () => {
     // Dashboard Play buttons
     document.getElementById('cardSnake').querySelector('.play-btn').addEventListener('click', () => {
         Router.navigateTo('screenSnake');
-        // Let snake.js handle actual canvas init
         if (window.initSnakeGame) window.initSnakeGame();
     });
 
     document.getElementById('cardTetris').querySelector('.play-btn').addEventListener('click', () => {
         Router.navigateTo('screenTetris');
-        // Let tetris.js handle canvas init
         if (window.initTetrisGame) window.initTetrisGame();
     });
+
+    const cardDino = document.getElementById('cardDino');
+    if (cardDino) {
+        cardDino.querySelector('.play-btn').addEventListener('click', () => {
+            Router.navigateTo('screenDino');
+            if (window.initDinoGame) window.initDinoGame();
+        });
+    }
+
+    const cardBalloon = document.getElementById('cardBalloon');
+    if (cardBalloon) {
+        cardBalloon.querySelector('.play-btn').addEventListener('click', () => {
+            Router.navigateTo('screenBalloon');
+            if (window.initBalloonGame) window.initBalloonGame();
+        });
+    }
 
     // Leaderboard Tabs
     document.getElementById('tabSnakeLeaderboard').addEventListener('click', (e) => {
         document.getElementById('tabTetrisLeaderboard').classList.remove('active');
+        const tabDino = document.getElementById('tabDinoLeaderboard');
+        if (tabDino) tabDino.classList.remove('active');
+        const tabBalloon = document.getElementById('tabBalloonLeaderboard');
+        if (tabBalloon) tabBalloon.classList.remove('active');
         e.target.classList.add('active');
         activeLeaderboardTab = 'snake';
         synth.playTick();
@@ -392,11 +459,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('tabTetrisLeaderboard').addEventListener('click', (e) => {
         document.getElementById('tabSnakeLeaderboard').classList.remove('active');
+        const tabDino = document.getElementById('tabDinoLeaderboard');
+        if (tabDino) tabDino.classList.remove('active');
+        const tabBalloon = document.getElementById('tabBalloonLeaderboard');
+        if (tabBalloon) tabBalloon.classList.remove('active');
         e.target.classList.add('active');
         activeLeaderboardTab = 'tetris';
         synth.playTick();
         renderLeaderboard();
     });
+
+    const tabDino = document.getElementById('tabDinoLeaderboard');
+    if (tabDino) {
+        tabDino.addEventListener('click', (e) => {
+            document.getElementById('tabSnakeLeaderboard').classList.remove('active');
+            document.getElementById('tabTetrisLeaderboard').classList.remove('active');
+            const tabBalloon = document.getElementById('tabBalloonLeaderboard');
+            if (tabBalloon) tabBalloon.classList.remove('active');
+            e.target.classList.add('active');
+            activeLeaderboardTab = 'dino';
+            synth.playTick();
+            renderLeaderboard();
+        });
+    }
+
+    const tabBalloon = document.getElementById('tabBalloonLeaderboard');
+    if (tabBalloon) {
+        tabBalloon.addEventListener('click', (e) => {
+            document.getElementById('tabSnakeLeaderboard').classList.remove('active');
+            document.getElementById('tabTetrisLeaderboard').classList.remove('active');
+            const tabDino = document.getElementById('tabDinoLeaderboard');
+            if (tabDino) tabDino.classList.remove('active');
+            e.target.classList.add('active');
+            activeLeaderboardTab = 'balloon';
+            synth.playTick();
+            renderLeaderboard();
+        });
+    }
 
     // Clear Scores
     document.getElementById('clearLeaderboardBtn').addEventListener('click', () => {
@@ -429,5 +528,11 @@ function stopAllGames() {
     }
     if (window.tetrisGame && typeof window.tetrisGame.destroy === 'function') {
         window.tetrisGame.destroy();
+    }
+    if (window.dinoGame && typeof window.dinoGame.destroy === 'function') {
+        window.dinoGame.destroy();
+    }
+    if (window.balloonGame && typeof window.balloonGame.destroy === 'function') {
+        window.balloonGame.destroy();
     }
 }

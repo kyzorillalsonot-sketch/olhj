@@ -215,9 +215,9 @@ main {
 
 .game-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2.5rem;
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto 3rem auto;
 }
 
@@ -263,6 +263,18 @@ main {
     box-shadow: var(--glow-orange), 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
+.game-card.dino-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--glow-cyan), 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.game-card.balloon-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--glow-purple), 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
 .card-icon {
     font-size: 4rem;
     margin-bottom: 1.5rem;
@@ -271,6 +283,8 @@ main {
 
 .snake-card .card-icon { color: var(--green); text-shadow: 0 0 15px rgba(57, 255, 20, 0.3); }
 .tetris-card .card-icon { color: var(--orange); text-shadow: 0 0 15px rgba(255, 94, 0, 0.3); }
+.dino-card .card-icon { color: var(--cyan); text-shadow: 0 0 15px rgba(0, 240, 255, 0.3); }
+.balloon-card .card-icon { color: var(--purple); text-shadow: 0 0 15px rgba(157, 0, 255, 0.3); }
 
 .game-card:hover .card-icon {
     transform: scale(1.15) rotate(5deg);
@@ -286,6 +300,8 @@ main {
 
 .snake-card h2 { color: #ffffff; text-shadow: 0 0 10px rgba(57, 255, 20, 0.2); }
 .tetris-card h2 { color: #ffffff; text-shadow: 0 0 10px rgba(255, 94, 0, 0.2); }
+.dino-card h2 { color: #ffffff; text-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
+.balloon-card h2 { color: #ffffff; text-shadow: 0 0 10px rgba(157, 0, 255, 0.2); }
 
 .game-card p {
     color: var(--text-secondary);
@@ -350,6 +366,18 @@ main {
     box-shadow: 0 4px 15px rgba(255, 94, 0, 0.3);
 }
 
+.dino-card .play-btn {
+    background: linear-gradient(135deg, #0088cc, var(--cyan));
+    color: #070614;
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+}
+
+.balloon-card .play-btn {
+    background: linear-gradient(135deg, #6200ea, var(--purple));
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(157, 0, 255, 0.3);
+}
+
 .snake-card .play-btn:hover {
     box-shadow: 0 6px 20px rgba(57, 255, 20, 0.5);
     transform: scale(1.03);
@@ -357,6 +385,16 @@ main {
 
 .tetris-card .play-btn:hover {
     box-shadow: 0 6px 20px rgba(255, 94, 0, 0.5);
+    transform: scale(1.03);
+}
+
+.dino-card .play-btn:hover {
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.5);
+    transform: scale(1.03);
+}
+
+.balloon-card .play-btn:hover {
+    box-shadow: 0 6px 20px rgba(157, 0, 255, 0.5);
     transform: scale(1.03);
 }
 
@@ -441,6 +479,141 @@ main {
 /* Specific games active colors */
 .snake-theme .canvas-wrapper { border-color: rgba(57, 255, 20, 0.2); }
 .tetris-theme .canvas-wrapper { border-color: rgba(255, 94, 0, 0.2); }
+.dino-theme .canvas-wrapper { border-color: rgba(255, 94, 0, 0.25); }
+.balloon-theme .canvas-wrapper { border-color: rgba(157, 0, 255, 0.25); }
+
+.game-container.dino-layout,
+.game-container.balloon-layout {
+    max-width: 1200px;
+}
+
+.dino-canvas-wrapper canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+}
+
+.balloon-canvas-wrapper canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+}
+
+/* Thermal Fuel Gauge Bar */
+.fuel-gauge-container {
+    width: 100%;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+}
+
+.fuel-label {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.fuel-bar-track {
+    flex: 1;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+}
+
+.fuel-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    border-radius: 6px;
+    transition: width 0.1s linear, background 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.fuel-percent {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    min-width: 45px;
+    text-align: right;
+}
+
+.dino-gamepad,
+.balloon-gamepad {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.dino-pad-action {
+    flex: 1;
+    max-width: 180px;
+    height: 55px;
+    font-size: 1.1rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 15px;
+    background: rgba(255, 94, 0, 0.15);
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    box-shadow: 0 0 10px rgba(255, 94, 0, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.dino-pad-action:active {
+    background: var(--orange);
+    color: #ffffff;
+    box-shadow: var(--glow-orange);
+    transform: scale(0.96);
+}
+
+.balloon-pad-action {
+    flex: 1;
+    max-width: 260px;
+    height: 55px;
+    font-size: 1.1rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 15px;
+    background: rgba(157, 0, 255, 0.15);
+    border: 1px solid var(--purple);
+    color: var(--purple);
+    box-shadow: 0 0 10px rgba(157, 0, 255, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.balloon-pad-action:active {
+    background: var(--purple);
+    color: #ffffff;
+    box-shadow: var(--glow-purple);
+    transform: scale(0.96);
+}
 
 canvas {
     background: #020108;
