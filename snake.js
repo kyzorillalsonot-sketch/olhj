@@ -6,7 +6,7 @@ class SnakeGame {
     constructor() {
         this.canvas = document.getElementById('snakeCanvas');
         this.ctx = this.canvas.getContext('2d');
-        
+
         this.gridSize = 20; // 20x20 cells
         this.cellSize = this.canvas.width / this.gridSize; // 20px per cell
 
@@ -18,17 +18,68 @@ class SnakeGame {
         this.score = 0;
         this.level = 1;
         this.speed = 130; // ms per update step
-        
+
         this.isPlaying = false;
         this.isPaused = false;
         this.wrapMode = false; // wrap-around vs walls kill
-        
+
         this.gameLoopId = null;
         this.lastTime = 0;
         this.accumulatedTime = 0;
 
         // Particle System
         this.particles = [];
+
+        // Color Palettes Definition
+        this.colorPalettes = {
+            green: {
+                name: 'NEON GREEN',
+                head: '#39ff14',
+                glow: '#39ff14',
+                rgb: [57, 255, 20],
+                accent: '#00f0ff'
+            },
+            cyan: {
+                name: 'CYBER CYAN',
+                head: '#00f0ff',
+                glow: '#00f0ff',
+                rgb: [0, 240, 255],
+                accent: '#ff007f'
+            },
+            pink: {
+                name: 'LASER PINK',
+                head: '#ff007f',
+                glow: '#ff007f',
+                rgb: [255, 0, 127],
+                accent: '#ffd700'
+            },
+            purple: {
+                name: 'NEON PURPLE',
+                head: '#9d00ff',
+                glow: '#9d00ff',
+                rgb: [157, 0, 255],
+                accent: '#00f0ff'
+            },
+            yellow: {
+                name: 'SOLAR YELLOW',
+                head: '#ffd700',
+                glow: '#ffd700',
+                rgb: [255, 215, 0],
+                accent: '#ff007f'
+            },
+            orange: {
+                name: 'PLASMA ORANGE',
+                head: '#ff5e00',
+                glow: '#ff5e00',
+                rgb: [255, 94, 0],
+                accent: '#39ff14'
+            }
+        };
+
+        this.currentColorKey = localStorage.getItem('retropulse_snake_color') || 'green';
+        if (!this.colorPalettes[this.currentColorKey]) {
+            this.currentColorKey = 'green';
+        }
 
         // Elements
         this.overlay = document.getElementById('snakeOverlay');
@@ -43,6 +94,10 @@ class SnakeGame {
         this.modeClassicBtn = document.getElementById('snakeModeClassic');
         this.modeWrapBtn = document.getElementById('snakeModeWrap');
 
+        // Color selector elements
+        this.colorPickerContainer = document.getElementById('snakeColorPicker');
+        this.colorLabel = document.getElementById('snakeColorLabel');
+
         // Stats elements
         this.scoreLabel = document.getElementById('snakeScore');
         this.highScoreLabel = document.getElementById('snakeHighScore');
@@ -50,7 +105,7 @@ class SnakeGame {
 
         // Keyboard handler reference
         this.handleKeyDownBound = this.handleKeyDown.bind(this);
-        
+
         // Setup initial bindings
         this.initEventListeners();
     }
@@ -58,10 +113,11 @@ class SnakeGame {
     init() {
         this.reset();
         this.updateStatsUI();
-        
+        this.setColor(this.currentColorKey, false);
+
         // Show start overlay
         this.showOverlay("NEON SNAKE", "Click to start grid cycle", "START");
-        
+
         // Key listener hooks
         window.addEventListener('keydown', this.handleKeyDownBound);
     }
@@ -95,7 +151,7 @@ class SnakeGame {
         while (attempts < 100) {
             const rx = Math.floor(Math.random() * this.gridSize);
             const ry = Math.floor(Math.random() * this.gridSize);
-            
+
             // Check if food is spawning inside snake body
             const onSnake = this.snake.some(segment => segment.x === rx && segment.y === ry);
             if (!onSnake) {
@@ -150,13 +206,13 @@ class SnakeGame {
         this.isPlaying = false;
         this.stopLoop();
         this.updateButtonsUI();
-        
+
         synth.playGameOver();
-        
+
         // Save score
         ScoreSystem.saveScore('snake', this.score, `Level ${this.level}`);
         this.updateStatsUI();
-        
+
         this.showOverlay("GRID FAULT", `Terminal Score: ${this.score}`, "PLAY AGAIN");
         showNotification("Snake connection lost.");
     }
@@ -190,10 +246,10 @@ class SnakeGame {
 
     updatePhysics() {
         this.direction = this.nextDirection;
-        
+
         // Head coordinate calculation
         const head = { ...this.snake[0] };
-        
+
         switch (this.direction) {
             case 'up': head.y -= 1; break;
             case 'down': head.y += 1; break;
@@ -256,7 +312,8 @@ class SnakeGame {
     createFoodEatenParticles(gridX, gridY) {
         const cx = gridX * this.cellSize + this.cellSize / 2;
         const cy = gridY * this.cellSize + this.cellSize / 2;
-        
+        const palette = this.colorPalettes[this.currentColorKey] || this.colorPalettes.green;
+
         for (let i = 0; i < 15; i++) {
             const angle = Math.random() * Math.PI * 2;
             const velocity = 1 + Math.random() * 4;
@@ -266,7 +323,7 @@ class SnakeGame {
                 vx: Math.cos(angle) * velocity,
                 vy: Math.sin(angle) * velocity,
                 radius: 2 + Math.random() * 3,
-                color: Math.random() > 0.5 ? 'var(--green)' : 'var(--cyan)',
+                color: Math.random() > 0.5 ? palette.head : palette.accent,
                 alpha: 1,
                 decay: 0.02 + Math.random() * 0.03
             });
@@ -314,7 +371,7 @@ class SnakeGame {
         this.ctx.shadowBlur = 15;
         this.ctx.shadowColor = 'rgba(0, 240, 255, 0.8)';
         this.ctx.fillStyle = 'var(--cyan)';
-        
+
         // Inner circle
         this.ctx.beginPath();
         this.ctx.arc(fx, fy, fSize, 0, Math.PI * 2);
@@ -330,6 +387,9 @@ class SnakeGame {
         this.ctx.shadowBlur = 0; // reset shadow for body blocks
 
         // Draw Snake
+        const palette = this.colorPalettes[this.currentColorKey] || this.colorPalettes.green;
+        const [r, g, b] = palette.rgb;
+
         this.snake.forEach((segment, idx) => {
             const x = segment.x * this.cellSize;
             const y = segment.y * this.cellSize;
@@ -337,11 +397,11 @@ class SnakeGame {
 
             if (idx === 0) {
                 // Head
-                this.ctx.fillStyle = 'var(--green)';
+                this.ctx.fillStyle = palette.head;
                 this.ctx.shadowBlur = 10;
-                this.ctx.shadowColor = 'var(--green)';
+                this.ctx.shadowColor = palette.glow;
                 this.ctx.fillRect(x + margin, y + margin, this.cellSize - margin * 2, this.cellSize - margin * 2);
-                
+
                 // Eyes helper
                 this.ctx.fillStyle = '#020108';
                 this.ctx.shadowBlur = 0;
@@ -358,8 +418,8 @@ class SnakeGame {
             } else {
                 // Body Segment Gradient Transition
                 const brightness = Math.max(0.4, 1 - (idx / this.snake.length) * 0.6);
-                this.ctx.fillStyle = `rgba(57, 255, 20, ${brightness})`;
-                
+                this.ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${brightness})`;
+
                 // Rounded rectangular segments
                 const drawSize = this.cellSize - margin * 2;
                 this.ctx.fillRect(x + margin, y + margin, drawSize, drawSize);
@@ -385,7 +445,7 @@ class SnakeGame {
         if (Router.currentScreen !== 'snake') return;
 
         const key = e.key.toLowerCase();
-        
+
         // Prevent default scrolling for game controls
         if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(e.key)) {
             e.preventDefault();
@@ -415,7 +475,7 @@ class SnakeGame {
             this.isPlaying = false;
             this.stopLoop();
         }
-        
+
         if (mode === 'classic') {
             this.wrapMode = false;
             this.modeClassicBtn.classList.add('active');
@@ -428,6 +488,41 @@ class SnakeGame {
         this.showOverlay("NEON SNAKE", "Mode changed. Click to start", "START");
         this.updateButtonsUI();
         synth.playTick();
+    }
+
+    setColor(colorKey, playSound = true) {
+        if (!this.colorPalettes[colorKey]) return;
+        this.currentColorKey = colorKey;
+        localStorage.setItem('retropulse_snake_color', colorKey);
+
+        const palette = this.colorPalettes[colorKey];
+
+        // Update swatch active classes
+        if (this.colorPickerContainer) {
+            const swatches = this.colorPickerContainer.querySelectorAll('.color-swatch');
+            swatches.forEach(swatch => {
+                if (swatch.getAttribute('data-color') === colorKey) {
+                    swatch.classList.add('active');
+                } else {
+                    swatch.classList.remove('active');
+                }
+            });
+        }
+
+        // Update label
+        if (this.colorLabel) {
+            this.colorLabel.innerText = palette.name;
+            this.colorLabel.style.color = palette.head;
+        }
+
+        if (playSound) {
+            synth.playTick();
+        }
+
+        // Redraw canvas if game loop is stopped so preview updates immediately
+        if (!this.isPlaying) {
+            this.draw();
+        }
     }
 
     updateStatsUI() {
@@ -464,7 +559,7 @@ class SnakeGame {
         // Screen action triggers
         this.overlayBtn.addEventListener('click', () => this.start());
         this.playPauseBtn.addEventListener('click', () => this.togglePause());
-        
+
         this.resetBtn.addEventListener('click', () => {
             synth.playExplosion();
             this.reset();
@@ -477,6 +572,16 @@ class SnakeGame {
         // Mode toggles
         this.modeClassicBtn.addEventListener('click', () => this.setMode('classic'));
         this.modeWrapBtn.addEventListener('click', () => this.setMode('wrap'));
+
+        // Color swatches listeners
+        if (this.colorPickerContainer) {
+            this.colorPickerContainer.querySelectorAll('.color-swatch').forEach(swatch => {
+                swatch.addEventListener('click', () => {
+                    const selectedColor = swatch.getAttribute('data-color');
+                    this.setColor(selectedColor, true);
+                });
+            });
+        }
 
         // Virtual Pad controls
         document.getElementById('snakePadUp').addEventListener('click', () => {
@@ -502,7 +607,7 @@ class SnakeGame {
 }
 
 // Global initialization hook
-window.initSnakeGame = function() {
+window.initSnakeGame = function () {
     if (!window.snakeGame) {
         window.snakeGame = new SnakeGame();
     }

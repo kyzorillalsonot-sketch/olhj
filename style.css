@@ -720,6 +720,71 @@ canvas {
     box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);
 }
 
+/* Snake Color Selector Menu */
+.color-picker-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.color-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    background: rgba(18, 16, 35, 0.8);
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    padding: 0;
+    outline: none;
+}
+
+.swatch-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--swatch-color);
+    box-shadow: 0 0 10px var(--swatch-color);
+    transition: var(--transition);
+}
+
+.color-swatch:hover {
+    transform: scale(1.15) translateY(-2px);
+    border-color: var(--swatch-color);
+    box-shadow: 0 0 15px var(--swatch-color);
+}
+
+.color-swatch.active {
+    border-color: var(--swatch-color);
+    box-shadow: 0 0 18px var(--swatch-color), inset 0 0 8px var(--swatch-color);
+    transform: scale(1.1);
+}
+
+.color-swatch.active .swatch-dot {
+    width: 22px;
+    height: 22px;
+    box-shadow: 0 0 14px var(--swatch-color);
+}
+
+.color-label-display {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    text-shadow: 0 0 8px currentColor;
+    margin-top: 0.4rem;
+    transition: var(--transition);
+}
+
 /* Controls Cheat Sheet */
 .controls-list {
     display: flex;
